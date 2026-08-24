@@ -1,0 +1,39 @@
+# Dependencies / build output
+node_modules
+.next
+out
+dist
+build
+
+# Git
+.git
+.gitignore
+
+# Local Codex/project instructions
+AGENTS.md
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Vercel / v0 / generated tooling
+.vercel
+.snowflake
+.v0-trash
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea
+.vscode

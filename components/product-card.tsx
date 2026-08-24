@@ -1,22 +1,22 @@
-import Image from "next/image"
-import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
-import type { Product } from "@/lib/products"
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import type { Product } from "@/lib/products";
 
 export function ProductCard({
   product,
   onCardClick,
 }: {
-  product: Product
-  index?: number
-  onCardClick?: () => void
+  product: Product;
+  index?: number;
+  onCardClick?: () => void;
 }) {
-  const isLive = product.status === "live"
-  const hasUrl = product.externalUrl !== "#"
+  const isLive = product.status === "live";
+  const hasUrl = product.externalUrl !== "#";
 
   const cardInner = (
     <>
-      <div className="relative mb-6 aspect-[16/9] overflow-hidden rounded-xl border border-border bg-secondary/40">
+      <div className="relative mb-6 aspect-video overflow-hidden rounded-xl border border-border bg-secondary/40">
         <Image
           src={product.image || "/placeholder.svg"}
           alt={`${product.name} — ${product.tagline}`}
@@ -35,7 +35,9 @@ export function ProductCard({
             <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
               {product.category}
             </p>
-            <h3 className="text-xl font-semibold tracking-tight text-foreground">{product.name}</h3>
+            <h3 className="text-xl font-semibold tracking-tight text-foreground">
+              {product.name}
+            </h3>
           </div>
         </div>
 
@@ -50,8 +52,12 @@ export function ProductCard({
         )}
       </div>
 
-      <p className="mt-5 text-sm font-medium leading-relaxed text-foreground/90">{product.tagline}</p>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{product.description}</p>
+      <p className="mt-5 text-sm font-medium leading-relaxed text-foreground/90">
+        {product.tagline}
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        {product.description}
+      </p>
 
       <div className="mt-6 flex flex-wrap gap-2">
         {product.features.map((f) => (
@@ -68,7 +74,10 @@ export function ProductCard({
         {hasUrl ? (
           <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary">
             Visit {product.name}
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </span>
         ) : (
           <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground/70">
@@ -77,12 +86,12 @@ export function ProductCard({
         )}
       </div>
     </>
-  )
+  );
 
   const baseClass =
-    "shimmer-hover group relative flex h-full flex-col rounded-2xl border border-border bg-card p-7 transition-all duration-300"
+    "shimmer-hover group relative flex h-full flex-col rounded-2xl border border-border bg-card p-7 transition-all duration-300";
 
-  const href = hasUrl ? product.externalUrl : `/products/${product.slug}`
+  const href = hasUrl ? product.externalUrl : `/products/${product.slug}`;
 
   if (onCardClick) {
     return (
@@ -93,7 +102,7 @@ export function ProductCard({
       >
         {cardInner}
       </button>
-    )
+    );
   }
 
   return (

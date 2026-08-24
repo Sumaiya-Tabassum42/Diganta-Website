@@ -8,8 +8,26 @@ __v0_jsx-dev-runtime.ts
 
 # Environment variables
 .env*.local
+.env
+.env.development
+.env.production
+.env.test
 
 # Common ignores
 node_modules
 .next/
+out/
+dist/
+build/
 .DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local Codex/project instructions
+AGENTS.md

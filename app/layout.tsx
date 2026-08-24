@@ -14,21 +14,22 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Diganta AI - Enterprise AI Solutions by Mysoftheaven',
-  description: 'Discover Diganta AI by Mysoftheaven (BD) Ltd. Explore intelligent AI products like Zentix, Progga & DocNexus built to solve real business challenges.',
+  metadataBase: new URL('https://diganta.mysoftheaven.com'),
+  title: 'Diganta AI - AI Products and Solutions by Mysoft Heaven',
+  description: 'Discover Diganta AI by Mysoft Heaven (BD) Ltd. Explore AI products like Progga AI, Zentix, and DocNexa built around real business workflows.',
   keywords: [
     'Diganta AI',
-    'Mysoftheaven',
+    'Mysoft Heaven',
     'enterprise AI solutions',
     'AI platform Bangladesh',
+    'Progga AI',
     'Zentix',
-    'Progga',
-    'DocNexus',
+    'DocNexa',
     'AI strategy consulting',
   ],
   openGraph: {
-    title: 'Diganta AI - Enterprise AI Solutions by Mysoftheaven',
-    description: 'Explore intelligent AI products like Zentix, Progga & DocNexus built to solve real business challenges in Bangladesh.',
+    title: 'Diganta AI - AI Products and Solutions by Mysoft Heaven',
+    description: 'Explore AI products like Progga AI, Zentix, and DocNexa built around real business workflows.',
     type: 'website',
     images: ['/og-image.png'], // Make sure to add an og-image.png to your /public folder
   },

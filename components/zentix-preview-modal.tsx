@@ -54,7 +54,7 @@ export function ZentixPreviewModal({ isOpen, onClose }: ZentixPreviewModalProps)
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <a href="https://zentix.baherdesh.com/" target="_blank" rel="noopener noreferrer">
+            <a href="https://zentix.digantaai.com/" target="_blank" rel="noopener noreferrer">
               <Button size="sm">
                 Launch Zentix App <ExternalLink className="ml-2 h-4 w-4" />
               </Button>
@@ -81,7 +81,7 @@ export function ZentixPreviewModal({ isOpen, onClose }: ZentixPreviewModalProps)
                     <Lock className="mx-auto mb-4 h-8 w-8 text-blue-400" />
                     <h3 className="mb-2 text-lg font-semibold">Sign in to access your Zentix workspace</h3>
                     <p className="mb-6 text-sm text-slate-400">Continue to the live application to get started.</p>
-                    <a href="https://zentix.baherdesh.com/" target="_blank" rel="noopener noreferrer">
+                    <a href="https://zentix.digantaai.com/" target="_blank" rel="noopener noreferrer">
                       <Button className="w-full">Continue to Zentix</Button>
                     </a>
                   </div>

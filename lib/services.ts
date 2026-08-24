@@ -33,7 +33,7 @@ export const services: Service[] = [
     name: "AI Platform Integration",
     tagline: "Seamlessly integrate AI into your existing workflows.",
     description:
-      "We integrate our AI products like Zentix, Progga, and DocNexus into your existing IT infrastructure, ensuring a smooth transition and maximizing your team's productivity.",
+      "We integrate our AI products like Progga AI, Zentix, and DocNexa into your existing IT infrastructure, ensuring a smooth transition and maximizing your team's productivity.",
     image: "/services/integration.png", // Assumes image will be added to public/services
   },
 ]

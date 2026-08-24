@@ -69,14 +69,14 @@ export function ProggaPreviewModal({ isOpen, onClose }: ProggaPreviewModalProps)
               P
             </div>
             <div>
-              <h2 className="text-lg font-bold">Progga (Pragya)</h2>
+              <h2 className="text-lg font-bold">Progga AI</h2>
               <p className="text-xs text-slate-400">Unified Government AI Service Platform</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <a href="https://all-ai.baherdesh.com/" target="_blank" rel="noopener noreferrer">
+            <a href="https://progga.digantaai.com/" target="_blank" rel="noopener noreferrer">
               <Button size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white">
-                Launch Progga App <ExternalLink className="ml-2 h-4 w-4" />
+                Launch Progga AI <ExternalLink className="ml-2 h-4 w-4" />
               </Button>
             </a>
             <button
@@ -99,9 +99,9 @@ export function ProggaPreviewModal({ isOpen, onClose }: ProggaPreviewModalProps)
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/80 backdrop-blur-sm">
                   <div className="rounded-lg bg-[#0F172A] p-8 text-center shadow-xl ring-1 ring-slate-700 max-w-sm w-full">
                     <Lock className="mx-auto mb-4 h-8 w-8 text-emerald-400" />
-                    <h3 className="mb-2 text-lg font-semibold">Sign in to Progga Workspace</h3>
+                    <h3 className="mb-2 text-lg font-semibold">Sign in to Progga AI Workspace</h3>
                     <p className="mb-6 text-sm text-slate-400">Access unified AI tools and government workflow portals.</p>
-                    <a href="https://all-ai.baherdesh.com/" target="_blank" rel="noopener noreferrer">
+                    <a href="https://progga.digantaai.com/" target="_blank" rel="noopener noreferrer">
                       <Button className="w-full bg-emerald-600 hover:bg-emerald-700">Continue to Live App</Button>
                     </a>
                   </div>
@@ -127,7 +127,7 @@ export function ProggaPreviewModal({ isOpen, onClose }: ProggaPreviewModalProps)
 
           {/* Right: How It Works */}
           <div className="flex flex-col overflow-y-auto rounded-lg bg-slate-900 p-5 ring-1 ring-slate-800">
-            <h3 className="mb-4 text-base font-semibold text-white">How Progga Works</h3>
+            <h3 className="mb-4 text-base font-semibold text-white">How Progga AI Works</h3>
             <div className="space-y-4 text-sm">
               <div className="flex items-start gap-3">
                 <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">1</div>
@@ -168,7 +168,7 @@ function ProggaLanding() {
       <nav className="flex items-center justify-between pb-6 border-b border-slate-200/60">
         <div className="flex items-center gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded bg-emerald-800 font-bold text-white text-xs">P</div>
-          <span className="font-extrabold text-slate-900">Progga <span className="text-[10px] font-medium text-emerald-700 uppercase">AI Platform</span></span>
+          <span className="font-extrabold text-slate-900">Progga AI <span className="text-[10px] font-medium text-emerald-700 uppercase">Platform</span></span>
         </div>
         <div className="flex items-center gap-4 text-xs font-semibold text-slate-600">
           <span>Services</span>
@@ -185,7 +185,7 @@ function ProggaLanding() {
           AI that works <span className="text-emerald-700">with you.</span>
         </h1>
         <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
-          Progga brings powerful AI services into one intelligent workspace, helping individuals and organizations create, analyze, and work smarter.
+          Progga AI brings powerful AI services into one intelligent workspace, helping individuals and organizations create, analyze, and work smarter.
         </p>
         <div className="flex justify-center gap-3 pt-2">
           <Button size="sm" className="bg-emerald-800 hover:bg-emerald-900 text-white text-xs">Get Started →</Button>

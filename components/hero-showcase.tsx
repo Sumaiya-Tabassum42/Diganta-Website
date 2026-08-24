@@ -4,9 +4,9 @@ import Image from "next/image"
 import { useEffect, useState } from "react"
 
 const previews = [
+  { src: "/hero/preview-progga.png", name: "Progga AI", label: "Enterprise AI Platform" },
   { src: "/hero/preview-zentix.png", name: "Zentix", label: "Content Intelligence" },
-  { src: "/hero/preview-progga.png", name: "Progga", label: "Enterprise AI Platform" },
-  { src: "/hero/preview-docnexus.png", name: "DocNexus", label: "Document Intelligence" },
+  { src: "/hero/preview-docnexus.png", name: "DocNexa", label: "Document Intelligence" },
 ]
 
 export function HeroShowcase() {

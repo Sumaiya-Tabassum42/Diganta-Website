@@ -1,57 +1,45 @@
-import { company } from "@/lib/products"
-import { HeroCarousel } from "@/components/hero-carousel"
-import { HeroShowcase } from "@/components/hero-showcase"
 import Link from "next/link"
+import { ArrowRight, MessageSquareText } from "lucide-react"
+import { HeroShowcase } from "@/components/hero-showcase"
+import { company } from "@/lib/products"
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-border/70">
-      {/* rotating image backdrop */}
-      <HeroCarousel />
-
-      {/* subtle grid backdrop */}
+    <section className="relative overflow-hidden border-b border-border/70 bg-white pt-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.4]"
+        className="pointer-events-none absolute inset-0 opacity-[0.22]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, oklch(0.92 0.01 255) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.92 0.01 255) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-          maskImage: "radial-gradient(ellipse 90% 70% at 50% 0%, black 40%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(ellipse 90% 70% at 50% 0%, black 40%, transparent 100%)",
+            "linear-gradient(to right, oklch(0.88 0.01 255) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.88 0.01 255) 1px, transparent 1px)",
+          backgroundSize: "52px 52px",
+          maskImage: "linear-gradient(to bottom, black 0%, black 72%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 72%, transparent 100%)",
         }}
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:py-28 lg:grid-cols-2 lg:gap-8">
-        {/* Left: copy */}
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.96fr_1.04fr] lg:px-8 lg:py-24">
         <div className="text-center lg:text-left">
           <span
-            className="hero-enter inline-flex items-center gap-2 rounded-full border border-border bg-secondary/60 px-3.5 py-1.5 font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground"
+            className="hero-enter inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-xs font-medium uppercase text-slate-600 shadow-sm"
             style={{ animationDelay: "0ms" }}
           >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
-            </span>
-            A Mysoftheaven Platform
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+            An AI ecosystem by {company.parentName}
           </span>
 
           <h1
-            className="hero-enter mt-6 text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-6xl"
+            className="hero-enter mt-6 text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl md:text-6xl"
             style={{ animationDelay: "120ms" }}
           >
-            Where our{" "}
-            <span className="animate-gradient-text bg-gradient-to-r from-primary via-chart-3 to-primary bg-clip-text text-transparent">
-              Artificial Intelligence
-            </span>{" "}
-            products come together
+            AI products and solutions built for real business workflows.
           </h1>
 
           <p
-            className="hero-enter mx-auto mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground lg:mx-0"
+            className="hero-enter mx-auto mt-6 max-w-2xl text-pretty text-lg leading-8 text-slate-600 lg:mx-0"
             style={{ animationDelay: "240ms" }}
           >
-            {company.description}
+            Diganta AI showcases Mysoft Heaven&apos;s AI product ecosystem, including Progga AI, Zentix, and DocNexa, while opening the door for custom AI development and enterprise AI implementation.
           </p>
 
           <div
@@ -59,34 +47,36 @@ export function Hero() {
             style={{ animationDelay: "360ms" }}
           >
             <Link
-              href="/products"
-              className="shimmer-hover inline-flex h-11 w-full items-center justify-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 sm:w-auto"
+              href="#products"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-slate-950 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 sm:w-auto"
             >
-              Explore our products
+              Explore Our AI Products
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <a
-              href={company.parentUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-border bg-background px-6 text-sm font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-secondary sm:w-auto"
+            <Link
+              href="#contact"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 sm:w-auto"
             >
-              About Mysoftheaven
-            </a>
+              <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+              Discuss an AI Solution
+            </Link>
           </div>
 
-          <p
-            className="hero-enter mt-10 font-mono text-xs uppercase tracking-wider text-muted-foreground"
+          <div
+            className="hero-enter mt-10 grid gap-3 text-left sm:grid-cols-3"
             style={{ animationDelay: "480ms" }}
           >
-            Our products, and growing
-          </p>
+            {["Progga AI", "Zentix", "DocNexa"].map((name) => (
+              <div key={name} className="rounded-lg border border-slate-200 bg-white/80 px-4 py-3 shadow-sm">
+                <p className="font-mono text-[11px] font-semibold uppercase text-slate-500">Product</p>
+                <p className="mt-1 text-sm font-semibold text-slate-950">{name}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Right: animated product showcase */}
         <div className="hero-enter" style={{ animationDelay: "300ms" }}>
-          <div className="animate-float-slow">
-            <HeroShowcase />
-          </div>
+          <HeroShowcase />
         </div>
       </div>
     </section>
