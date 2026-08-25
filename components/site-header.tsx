@@ -74,10 +74,12 @@ function MobileNav() {
   }, [isOpen])
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         onClick={() => setIsOpen(true)}
         aria-label="Open menu"
+        aria-expanded={isOpen}
+        aria-controls="mobile-navigation-panel"
         className="inline-flex h-10 w-10 items-center justify-center rounded-full text-header-fg transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
       >
         <Menu className="h-5 w-5" />
@@ -85,13 +87,14 @@ function MobileNav() {
       {isOpen ? (
         <button
           aria-label="Close menu overlay"
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
+          className="fixed inset-0 z-40 bg-slate-950/35"
           onClick={() => setIsOpen(false)}
         />
       ) : null}
       <div
-        className={`fixed right-0 top-0 z-50 h-full w-80 max-w-[86vw] transform bg-white p-6 shadow-xl transition-transform duration-300 ease-in-out ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+        id="mobile-navigation-panel"
+        className={`fixed inset-x-4 top-24 z-50 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl shadow-slate-950/15 transition-all duration-300 ease-out motion-reduce:transition-none ${
+          isOpen ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"
         }`}
       >
         <div className="flex items-center justify-between">
@@ -106,7 +109,7 @@ function MobileNav() {
             <X className="h-5 w-5" />
           </button>
         </div>
-        <nav className="mt-10 flex flex-col gap-2 text-base font-medium">
+        <nav className="mt-6 flex flex-col gap-2 text-base font-medium">
           {navItems.map((item) => (
             <NavLink key={item.href} href={item.href} active={pathname === item.href} onClick={() => setIsOpen(false)}>
               {item.label}
@@ -130,13 +133,13 @@ export function SiteHeader() {
   const pathname = usePathname()
 
   return (
-    <header className="fixed top-0 z-30 w-full px-4 pt-4">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between rounded-full border border-slate-200 bg-white/90 px-5 shadow-lg shadow-slate-950/5 backdrop-blur-md sm:px-6">
+    <header className="relative z-50 w-full px-4 pt-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 shadow-lg shadow-slate-950/10 sm:px-6 lg:rounded-full lg:bg-white/90 lg:shadow-slate-950/5 lg:backdrop-blur-md">
         <Link href="/" className="transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400">
           <Logo />
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-1 md:flex">
+        <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex">
           {navItems.map((item) => (
             <NavLink key={item.href} href={item.href} active={pathname === item.href}>
               {item.label}
@@ -147,7 +150,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <Link
             href="/products"
-            className="hidden min-h-10 items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 md:inline-flex"
+            className="hidden min-h-10 items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 lg:inline-flex"
           >
             <MessageSquareText className="h-4 w-4" aria-hidden="true" />
             Explore Products

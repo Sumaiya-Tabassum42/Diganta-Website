@@ -1,53 +1,41 @@
 /**
  * ============================================================================
- *  DIGANTA AI — PRODUCT CONFIGURATION
+ *  DIGANTA AI - PRODUCT CONFIGURATION
  * ============================================================================
  *
- *  >>> THIS IS THE ONLY FILE YOU NEED TO EDIT TO WIRE UP YOUR PRODUCTS. <<<
- *
- *  For each product below, set the `url` field to the live website / app URL
- *  (or API endpoint) of that existing project. When a visitor clicks the
- *  product card, they will be taken to this URL (opens in a new tab).
- *
- *  Example:
- *    url: "https://zentix.digantaai.com/"
- *
- *  You can also edit the name, tagline, description, category, and status.
- *  Leave `url` as "#" to mark a product as "coming soon" (card stays inert).
+ *  This is the main product configuration used by product cards, product pages,
+ *  demos, and product links across the site.
  * ============================================================================
  */
 
 export type ProductStatus = "live" | "coming-soon";
 
 export interface Product {
-  /** Unique key (used internally, keep lowercase, no spaces) */
+  /** Unique key used internally. Keep lowercase, no spaces. */
   id: string;
-  /** URL-friendly slug for the product page */
+  /** URL-friendly slug for the product page. */
   slug: string;
-  /** Display name shown on the card */
+  /** Display name shown on the card. */
   name: string;
-  /** Short one-line tagline */
+  /** Short one-line tagline. */
   tagline: string;
-  /** Longer supporting description */
+  /** Longer supporting description. */
   description: string;
-  /** Category / domain label shown as an eyebrow */
+  /** Category/domain label shown as an eyebrow. */
   category: string;
-  /** Banner image shown at the top of the card */
+  /** Banner image shown at the top of product cards/pages. */
   image: string;
-  /**
-   * ▶▶▶ EDIT THIS: the external URL of the live product website / app.
-   * Set to "#" to keep it as a placeholder (renders "Coming soon").
-   */
+  /** External URL of the live product website/app. */
   externalUrl: string;
-  /** Highlight capabilities shown as chips */
+  /** Highlight capabilities shown as chips. */
   features: string[];
-  /** Availability status */
+  /** Availability status. */
   status: ProductStatus;
-  /** Path to the short introductory video for the product page */
+  /** Path to the short introductory video for the product page. */
   introVideo: string;
-  /** Short list of steps for "how to use" section */
+  /** Short list of steps for the "how to use" section. */
   howToUse: string[];
-  /** Screenshots and captions for the detailed UI walkthrough */
+  /** Screenshots and captions for detailed UI walkthroughs. */
   walkthrough: {
     image: string;
     caption: string;
@@ -63,7 +51,7 @@ export const products: Product[] = [
     description:
       "A centrally governed AI portal that unifies text, document (.docx), presentation (.pptx), image, UI/design, and data-analysis services behind a single secure login, with granular admin controls and usage transparency.",
     category: "Enterprise AI Platform",
-    image: "/products/progga.jpeg",
+    image: "/products/progga.png",
     externalUrl: "https://progga.digantaai.com/",
     features: [
       "Multi-Service AI Suite",
@@ -75,7 +63,7 @@ export const products: Product[] = [
     introVideo: "/videos/progga-intro.mp4",
     howToUse: [
       "Log in with your enterprise credentials",
-      "Select a service (e.g., 'Generate Presentation')",
+      "Select a service (for example, Generate Presentation)",
       "Provide your input or prompt",
       "Download the generated file",
     ],
@@ -105,7 +93,7 @@ export const products: Product[] = [
     description:
       "An end-to-end platform for creating, verifying, and publishing digital content - pairing full pipeline automation with human editorial control across a News Automation Platform and a News Editor Studio.",
     category: "Content Intelligence",
-    image: "/products/zentix.jpeg",
+    image: "/products/zentix.png",
     externalUrl: "https://zentix.digantaai.com/",
     features: [
       "Automated News Pipeline",
@@ -146,9 +134,9 @@ export const products: Product[] = [
     tagline: "Secure on-premise document intelligence platform",
     slug: "docnexa",
     description:
-      "An enterprise-grade platform that digitizes and truly understands complex, bilingual (Bengali/English) documents - with all processing, inference, and storage kept entirely within the organization's own infrastructure.",
+      "An enterprise-grade platform that digitizes and truly understands complex, bilingual Bengali and English documents - with all processing, inference, and storage kept entirely within the organization's own infrastructure.",
     category: "Document Intelligence",
-    image: "/products/docnexa.jpeg",
+    image: "/products/docnexa.png",
     externalUrl: "https://doc-nexa.digantaai.com/",
     features: [
       "Bilingual OCR",
@@ -184,10 +172,6 @@ export const products: Product[] = [
   },
 ];
 
-/**
- * Company / brand configuration.
- * Edit these to update the parent-company links shown in the header & footer.
- */
 export const company = {
   name: "Diganta AI",
   parentName: "Mysoft Heaven (BD) Ltd.",

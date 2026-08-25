@@ -203,7 +203,7 @@ export function ProductDemoModal({ product, onClose }: ProductDemoModalProps) {
   if (!product) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-md sm:p-4" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-md sm:p-3 lg:p-4" onMouseDown={onClose}>
       <div
         ref={dialogRef}
         role="dialog"
@@ -211,7 +211,7 @@ export function ProductDemoModal({ product, onClose }: ProductDemoModalProps) {
         aria-labelledby="product-demo-title"
         tabIndex={-1}
         onMouseDown={(event) => event.stopPropagation()}
-        className={`flex h-dvh w-full flex-col overflow-hidden shadow-2xl outline-none sm:h-[92vh] sm:max-w-7xl sm:rounded-lg sm:border ${
+        className={`flex h-dvh w-full flex-col overflow-hidden shadow-2xl outline-none sm:h-[94dvh] sm:w-[calc(100vw-1.5rem)] sm:max-w-7xl sm:rounded-lg sm:border lg:h-[92vh] lg:w-[calc(100vw-2rem)] ${
           isProgga
             ? "border-emerald-100 bg-slate-50 text-slate-950"
             : isZentix
@@ -228,7 +228,7 @@ export function ProductDemoModal({ product, onClose }: ProductDemoModalProps) {
         >
           <div className="min-w-0">
             <p className={`font-mono text-xs font-semibold uppercase tracking-wider ${isProgga ? "text-emerald-700" : isZentix ? "text-[#e63946]" : isDocNexa ? "text-[#3f9eb0]" : accent.text}`}>{product.category}</p>
-            <h2 id="product-demo-title" className="truncate text-lg font-semibold sm:text-xl">
+            <h2 id="product-demo-title" className="truncate text-base font-semibold sm:text-xl">
               {product.name} Demo
             </h2>
           </div>
@@ -260,7 +260,7 @@ export function ProductDemoModal({ product, onClose }: ProductDemoModalProps) {
           </div>
         </header>
 
-        <main className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5 lg:p-6">
+        <main className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4 lg:p-6">
           {product.id === "progga" ? <ProggaDemo /> : null}
           {product.id === "zentix" ? <ZentixDemo /> : null}
           {product.id === "docnexa" ? <DocNexaDemo /> : null}
@@ -315,25 +315,25 @@ function ProggaDemo() {
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               One workspace. Powerful AI.
             </div>
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">Progga AI Workspace</h3>
+            <h3 className="mt-3 text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">Progga AI Workspace</h3>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
               Select a service, run a predefined prompt, and preview the kind of usable output Progga AI can produce.
             </p>
           </div>
-          <div className="rounded-xl border border-emerald-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl border border-emerald-200 bg-white p-3 shadow-sm sm:p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Available Credits</p>
             <div className="mt-2 flex items-end gap-3">
-              <span className="text-3xl font-semibold tabular-nums text-emerald-700">{credits.toLocaleString()}</span>
+              <span className="text-2xl font-semibold tabular-nums text-emerald-700 sm:text-3xl">{credits.toLocaleString()}</span>
               {hasResult ? <span className="pb-1 text-sm font-semibold text-slate-500">-{activeService.cost}</span> : null}
             </div>
           </div>
         </div>
       </div>
 
-      <div className="grid gap-0 lg:grid-cols-[300px_1fr]">
-        <aside className="border-b border-emerald-100 p-4 lg:border-b-0 lg:border-r">
+      <div className="grid gap-0 xl:grid-cols-[300px_1fr]">
+        <aside className="border-b border-emerald-100 p-4 xl:border-b-0 xl:border-r">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Services</p>
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:grid lg:overflow-visible lg:pb-0">
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 xl:grid xl:overflow-visible xl:pb-0">
             {proggaServices.slice(0, 5).map((service) => {
               const Icon = service.icon
               const active = activeService.id === service.id
@@ -342,7 +342,7 @@ function ProggaDemo() {
                   key={service.id}
                   onClick={() => selectService(service)}
                   aria-pressed={active}
-                  className={`flex min-h-12 shrink-0 items-center gap-3 rounded-lg border px-3 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 lg:w-full ${
+                  className={`flex min-h-12 shrink-0 items-center gap-3 rounded-lg border px-3 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 xl:w-full ${
                     active
                       ? "border-emerald-300 bg-emerald-50 text-emerald-900 shadow-sm"
                       : "border-slate-200 bg-white text-slate-700 hover:border-emerald-200 hover:bg-emerald-50/60"
@@ -381,10 +381,10 @@ function ProggaDemo() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
               <p className="text-sm font-semibold text-emerald-700">Selected service</p>
-              <h4 className="text-2xl font-semibold tracking-tight text-slate-950">{activeService.label}</h4>
+              <h4 className="text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">{activeService.label}</h4>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{activeService.prompt}</p>
             </div>
-            <Button onClick={runDemo} disabled={isRunning} className="min-h-11 shrink-0 bg-emerald-700 text-white hover:bg-emerald-800">
+            <Button onClick={runDemo} disabled={isRunning} className="min-h-11 w-full shrink-0 bg-emerald-700 text-white hover:bg-emerald-800 sm:w-auto">
               {isRunning ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Bot className="mr-2 h-4 w-4" />}
               {activeService.id === "chat" ? "Send" : "Run Demo"}
             </Button>
@@ -407,8 +407,8 @@ function ProggaDemo() {
 
 function ProggaProcessing({ label }: { label: string }) {
   return (
-    <div className="min-h-80 rounded-xl border border-emerald-100 bg-emerald-50/60 p-6">
-      <div className="flex h-full min-h-64 flex-col items-center justify-center text-center">
+    <div className="min-h-64 rounded-xl border border-emerald-100 bg-emerald-50/60 p-5 sm:min-h-80 sm:p-6">
+      <div className="flex h-full min-h-48 flex-col items-center justify-center text-center sm:min-h-64">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-emerald-700 shadow-sm">
           <Loader2 className="h-6 w-6 animate-spin" aria-hidden="true" />
         </div>
@@ -423,7 +423,7 @@ function ProggaProcessing({ label }: { label: string }) {
 
 function ProggaEmptyState({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-emerald-200 bg-slate-50 p-8 text-center">
+    <div className="rounded-xl border border-dashed border-emerald-200 bg-slate-50 p-6 text-center sm:p-8">
       <Sparkles className="mx-auto h-8 w-8 text-emerald-600" aria-hidden="true" />
       <p className="mt-4 text-lg font-semibold text-slate-950">{title}</p>
       <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-600">{text}</p>
@@ -438,10 +438,10 @@ function ProggaChatResult({ hasResult }: { hasResult: boolean }) {
 
   return (
     <div className="rounded-xl border border-emerald-100 bg-slate-50 p-3 sm:p-4">
-      <div className="ml-auto max-w-2xl rounded-2xl bg-emerald-700 px-4 py-3 text-sm leading-6 text-white shadow-sm">
+      <div className="max-w-2xl rounded-2xl bg-emerald-700 px-4 py-3 text-sm leading-6 text-white shadow-sm sm:ml-auto">
         Summarize the project update and draft a clear response.
       </div>
-      <div className="mt-4 max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="mt-4 max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <p className="text-sm font-semibold text-emerald-700">AI response</p>
         <h5 className="mt-3 text-lg font-semibold text-slate-950">Project Update Summary</h5>
         <p className="mt-3 text-sm leading-7 text-slate-700">
@@ -496,10 +496,10 @@ function ProggaDocumentResult({ hasResult }: { hasResult: boolean }) {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-slate-100 p-4">
-        <article className="mx-auto max-w-2xl rounded bg-white px-6 py-7 text-slate-900 shadow-lg shadow-slate-950/10 sm:px-8">
+      <div className="max-h-[62dvh] overflow-y-auto rounded-xl border border-slate-200 bg-slate-100 p-3 sm:p-4 xl:max-h-none">
+        <article className="mx-auto max-w-2xl rounded bg-white px-4 py-5 text-slate-900 shadow-lg shadow-slate-950/10 sm:px-8 sm:py-7">
           <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">Project proposal</p>
-          <h5 className="mt-3 text-2xl font-semibold tracking-tight">AI Document Processing System</h5>
+          <h5 className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">AI Document Processing System</h5>
           <p className="mt-2 text-sm text-slate-500">Prepared by Progga AI Document Generator • Draft v1</p>
           <section className="mt-6">
             <h6 className="text-sm font-semibold text-slate-950">Executive Summary</h6>
@@ -552,15 +552,15 @@ const proggaSlides = [
 
 function SlideCanvas({ slide, compact = false }: { slide: (typeof proggaSlides)[number]; compact?: boolean }) {
   return (
-    <div className={`aspect-video overflow-hidden rounded-lg border border-emerald-100 bg-white p-4 text-slate-950 ${compact ? "w-40 p-2" : "w-full shadow-lg shadow-slate-950/10"}`}>
-      <div className="flex h-full flex-col rounded-md bg-gradient-to-br from-emerald-50 via-white to-slate-50 p-4">
+    <div className={`aspect-video overflow-hidden rounded-lg border border-emerald-100 bg-white p-3 text-slate-950 sm:p-4 ${compact ? "w-36 p-2 sm:w-40" : "w-full shadow-lg shadow-slate-950/10"}`}>
+      <div className="flex h-full flex-col rounded-md bg-gradient-to-br from-emerald-50 via-white to-slate-50 p-3 sm:p-4">
         <div className="flex items-center justify-between">
           <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-700">Progga AI Deck</span>
           <span className="h-2 w-2 rounded-full bg-emerald-500" />
         </div>
         {slide.type === "title" ? (
           <div className="flex flex-1 flex-col justify-center">
-            <h5 className={`${compact ? "text-xs" : "text-3xl"} font-semibold tracking-tight`}>{slide.title}</h5>
+            <h5 className={`${compact ? "text-xs" : "text-xl sm:text-3xl"} font-semibold tracking-tight`}>{slide.title}</h5>
             <p className={`${compact ? "mt-1 text-[8px]" : "mt-3 text-sm"} text-slate-600`}>{slide.subtitle}</p>
           </div>
         ) : null}
@@ -614,12 +614,12 @@ function ProggaPresentationResult({
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Generated deck</p>
           <h5 className="mt-1 text-lg font-semibold text-slate-950">AI_Adoption_Businesses.pptx</h5>
         </div>
-        <div className="flex gap-2">
-          <button className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        <div className="grid grid-cols-2 gap-2 sm:flex">
+          <button className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
             <Eye className="h-4 w-4" aria-hidden="true" />
             Preview
           </button>
-          <button className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-emerald-700 px-3 text-sm font-semibold text-white hover:bg-emerald-800">
+          <button className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-3 text-sm font-semibold text-white hover:bg-emerald-800">
             <Download className="h-4 w-4" aria-hidden="true" />
             Download PPTX
           </button>
@@ -653,16 +653,16 @@ function ProggaImageResult({ hasResult, prompt }: { hasResult: boolean; prompt: 
 
   return (
     <div className="grid gap-5 xl:grid-cols-[1fr_0.8fr]">
-      <div className="aspect-[4/3] overflow-hidden rounded-xl border border-emerald-100 bg-gradient-to-br from-emerald-100 via-white to-slate-100 p-6 shadow-sm">
-        <div className="flex h-full flex-col justify-between rounded-2xl border border-white/80 bg-white/70 p-5 shadow-inner">
+      <div className="aspect-[4/3] overflow-hidden rounded-xl border border-emerald-100 bg-gradient-to-br from-emerald-100 via-white to-slate-100 p-4 shadow-sm sm:p-6">
+        <div className="flex h-full flex-col justify-between rounded-2xl border border-white/80 bg-white/70 p-4 shadow-inner sm:p-5">
           <div className="flex items-center justify-between">
             <span className="rounded-full bg-emerald-700 px-3 py-1 text-xs font-semibold text-white">AI Workspace</span>
             <ImageIcon className="h-6 w-6 text-emerald-700" aria-hidden="true" />
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <div className="h-24 rounded-xl bg-emerald-200/70" />
-            <div className="h-24 rounded-xl bg-slate-200" />
-            <div className="h-24 rounded-xl bg-emerald-500/70" />
+            <div className="h-16 rounded-xl bg-emerald-200/70 sm:h-24" />
+            <div className="h-16 rounded-xl bg-slate-200 sm:h-24" />
+            <div className="h-16 rounded-xl bg-emerald-500/70 sm:h-24" />
           </div>
           <div>
             <div className="h-3 w-2/3 rounded bg-slate-300" />
@@ -674,7 +674,7 @@ function ProggaImageResult({ hasResult, prompt }: { hasResult: boolean; prompt: 
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Prompt</p>
         <p className="mt-3 text-sm leading-7 text-slate-700">{prompt}</p>
         <div className="mt-5 rounded-lg bg-emerald-50 p-3 text-sm font-semibold text-emerald-700">Generated</div>
-        <button className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800">
+        <button className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 sm:w-auto">
           <Download className="h-4 w-4" aria-hidden="true" />
           Download image
         </button>
@@ -691,11 +691,11 @@ function ProggaDataResult({ hasResult }: { hasResult: boolean }) {
   return (
     <div className="rounded-xl border border-emerald-100 bg-slate-50 p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
             <Database className="h-5 w-5" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="font-semibold text-slate-950">sales-data.csv</p>
             <p className="text-sm text-slate-500">1,240 rows • 12 columns • Sample dataset</p>
           </div>
@@ -721,7 +721,7 @@ function ProggaDataResult({ hasResult }: { hasResult: boolean }) {
             <LineChart className="h-4 w-4 text-emerald-700" aria-hidden="true" />
             Monthly performance
           </div>
-          <div className="mt-5 flex h-40 items-end gap-3">
+          <div className="mt-5 flex h-40 min-w-0 items-end gap-2 sm:gap-3">
             {[42, 55, 48, 72, 66, 88].map((height, index) => (
               <div key={index} className="flex flex-1 flex-col items-center gap-2">
                 <div className="w-full rounded-t bg-emerald-500" style={{ height: `${height}%` }} />
@@ -784,18 +784,18 @@ function ZentixDemo() {
               <RadioTower className="h-3.5 w-3.5" aria-hidden="true" />
               Multi-node execution visualizer
             </div>
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight">Zentix Automation Console</h3>
+            <h3 className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl">Zentix Automation Console</h3>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[#fef2f3]/85">
               Simulate AI routing, human approval checkpoints, CRM updates, and publishing workflows without running real integrations.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-2 text-center">
+          <div className="grid w-full grid-cols-3 gap-2 text-center lg:w-auto">
             {[
               ["Agents", "12"],
               ["Success", "99.2%"],
               ["Avg Run", "1.4s"],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-lg border border-white/10 bg-white/10 px-3 py-2">
+              <div key={label} className="rounded-lg border border-white/10 bg-white/10 px-2 py-2 sm:px-3">
                 <p className="text-lg font-semibold text-white">{value}</p>
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-[#fef2f3]/70">{label}</p>
               </div>
@@ -804,10 +804,10 @@ function ZentixDemo() {
         </div>
       </div>
 
-      <div className="grid gap-0 lg:grid-cols-[310px_1fr]">
-        <aside className="border-b border-[#e63946]/15 bg-[#fef2f3] p-4 lg:border-b-0 lg:border-r">
+      <div className="grid gap-0 xl:grid-cols-[310px_1fr]">
+        <aside className="border-b border-[#e63946]/15 bg-[#fef2f3] p-4 xl:border-b-0 xl:border-r">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Workflow demos</p>
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:grid lg:overflow-visible lg:pb-0">
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 xl:grid xl:overflow-visible xl:pb-0">
             {zentixWorkflows.map((item) => {
               const Icon = item.icon
               const active = workflow.id === item.id
@@ -816,7 +816,7 @@ function ZentixDemo() {
                   key={item.id}
                   onClick={() => selectWorkflow(item)}
                   aria-pressed={active}
-                  className={`flex min-h-16 w-72 shrink-0 items-start gap-3 rounded-xl border px-3 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] lg:w-full ${
+                  className={`flex min-h-16 w-72 shrink-0 items-start gap-3 rounded-xl border px-3 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] xl:w-full ${
                     active
                       ? "border-[#e63946]/40 bg-white text-[#0d1b2a] shadow-sm"
                       : "border-[#e63946]/10 bg-white/75 text-slate-700 hover:border-[#e63946]/25 hover:bg-white"
@@ -839,10 +839,10 @@ function ZentixDemo() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
               <p className="text-sm font-semibold text-[#e63946]">Active workflow</p>
-              <h4 className="text-2xl font-semibold tracking-tight text-slate-950">{workflow.title}</h4>
+              <h4 className="text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">{workflow.title}</h4>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{workflow.description}</p>
             </div>
-            <Button onClick={runWorkflow} className="min-h-11 shrink-0 bg-[#e63946] text-white hover:bg-[#c92f3b]">
+            <Button onClick={runWorkflow} className="min-h-11 w-full shrink-0 bg-[#e63946] text-white hover:bg-[#c92f3b] sm:w-auto">
               <Workflow className="mr-2 h-4 w-4" />
               Run Workflow
             </Button>
@@ -866,7 +866,7 @@ function ZentixWorkflowRail({ nodes, step }: { nodes: readonly string[]; step: n
         const complete = step > index
         const active = step === index && step < nodes.length
         return (
-          <div key={node} className="relative rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div key={node} className="relative rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
             <div
               className={`mb-4 flex h-9 w-9 items-center justify-center rounded-lg text-sm font-semibold ${
                 complete ? "bg-[#e63946] text-white" : active ? "bg-[#fef2f3] text-[#e63946] ring-1 ring-[#e63946]/25" : "bg-slate-100 text-slate-500"
@@ -972,9 +972,9 @@ function ZentixSocialCardPanel({ complete, step }: { complete: boolean; step: nu
             <span className="rounded-full bg-white/12 px-3 py-1 text-xs font-semibold">Zentix</span>
             <span className="text-xs text-[#fef2f3]">Automation Brief</span>
           </div>
-          <div className="mt-10 rounded-2xl bg-white/10 p-4 backdrop-blur">
-            <div className="h-28 rounded-xl bg-gradient-to-br from-[#fef2f3] via-white to-[#e63946]/40" />
-            <h5 className="mt-5 text-2xl font-semibold leading-tight">AI workflows reduce manual publishing delays</h5>
+          <div className="mt-8 rounded-2xl bg-white/10 p-4 backdrop-blur sm:mt-10">
+            <div className="h-24 rounded-xl bg-gradient-to-br from-[#fef2f3] via-white to-[#e63946]/40 sm:h-28" />
+            <h5 className="mt-5 text-xl font-semibold leading-tight sm:text-2xl">AI workflows reduce manual publishing delays</h5>
             <p className="mt-3 text-sm leading-6 text-[#fef2f3]">
               From article input to branded social output with review control.
             </p>
@@ -1000,7 +1000,7 @@ function ZentixAutomationPanel({ complete, step }: { complete: boolean; step: nu
 
   return (
     <div className="mt-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="grid gap-3 lg:grid-cols-5">
+      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
         {items.map(([label, text, Icon], index) => {
           const done = step > index
           const human = label === "Human Review"
@@ -1094,13 +1094,13 @@ function DocNexaDemo() {
   }, [format])
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[0.85fr_1.15fr]">
+    <div className="grid gap-4 xl:grid-cols-[0.85fr_1.15fr]">
       <section className="rounded-lg border border-[#e2e6ec] bg-white p-4 shadow-sm sm:p-5">
-        <div className="rounded-lg border border-dashed border-[#3f9eb0]/45 bg-[#f1f3f6] p-5 text-center">
+        <div className="rounded-lg border border-dashed border-[#3f9eb0]/45 bg-[#f1f3f6] p-4 text-center sm:p-5">
           <Upload className="mx-auto h-8 w-8 text-[#3f9eb0]" aria-hidden="true" />
           <p className="mt-3 font-semibold text-[#202636]">{started ? "sample-document.pdf" : "Upload document"}</p>
           <p className="mt-2 text-sm text-slate-500">Frontend simulation only. No file is uploaded.</p>
-          <Button onClick={startDemo} className="mt-4 bg-[#1f2f55] text-white hover:bg-[#202636]">
+          <Button onClick={startDemo} className="mt-4 min-h-11 w-full bg-[#1f2f55] text-white hover:bg-[#202636] sm:w-auto">
             Start Demo
           </Button>
         </div>
@@ -1122,10 +1122,10 @@ function DocNexaDemo() {
       </section>
 
       <section className="rounded-lg border border-[#e2e6ec] bg-white p-4 shadow-sm sm:p-5">
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="min-h-72 rounded-lg border border-[#e2e6ec] bg-[#fafafa] p-4 text-[#202636]">
+        <div className="grid gap-4 xl:grid-cols-2">
+          <div className="min-h-64 rounded-lg border border-[#e2e6ec] bg-[#fafafa] p-4 text-[#202636] sm:min-h-72">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Original document preview</p>
-            <div className="mt-5 space-y-3 rounded border border-[#e2e6ec] bg-white p-4 text-xs leading-6">
+            <div className="mt-5 max-h-72 space-y-3 overflow-y-auto rounded border border-[#e2e6ec] bg-white p-4 text-xs leading-6 sm:max-h-none">
               <div className="h-3 w-2/3 rounded bg-slate-300" />
               <div className="h-3 w-full rounded bg-[#f1f3f6]" />
               <div className="h-3 w-5/6 rounded bg-[#f1f3f6]" />
@@ -1138,28 +1138,28 @@ function DocNexaDemo() {
             </div>
           </div>
 
-          <div className="min-h-72 rounded-lg border border-[#e2e6ec] bg-[#1f2f55] p-4">
-            <div className="flex flex-wrap gap-2">
+          <div className="min-h-64 rounded-lg border border-[#e2e6ec] bg-[#1f2f55] p-4 sm:min-h-72">
+            <div className="flex gap-2 overflow-x-auto pb-1">
               {(["text", "markdown", "json"] as const).map((item) => (
                 <button
                   key={item}
                   onClick={() => setFormat(item)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-semibold uppercase ${format === item ? "bg-[#3f9eb0] text-white" : "bg-white/10 text-[#fafafa]"}`}
+                  className={`min-h-9 shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold uppercase ${format === item ? "bg-[#3f9eb0] text-white" : "bg-white/10 text-[#fafafa]"}`}
                 >
                   {item}
                 </button>
               ))}
             </div>
-            <pre className="mt-4 whitespace-pre-wrap text-sm leading-7 text-[#fafafa]">{complete ? output : "Processed output will appear after OCR and structure extraction complete."}</pre>
+            <pre className="mt-4 max-w-full overflow-x-auto whitespace-pre-wrap break-words text-sm leading-7 text-[#fafafa]">{complete ? output : "Processed output will appear after OCR and structure extraction complete."}</pre>
           </div>
         </div>
 
         <div className="mt-4 grid gap-4 md:grid-cols-[1fr_0.9fr]">
           <div className="rounded-lg border border-[#e2e6ec] bg-[#fafafa] p-4">
             <p className="text-sm font-semibold text-[#202636]">Download formats</p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-3 grid gap-2 min-[430px]:grid-cols-3 md:flex md:flex-wrap">
               {["DOCX", "Markdown", "JSON"].map((item) => (
-                <span key={item} className="inline-flex items-center gap-2 rounded-md border border-[#e2e6ec] bg-white px-3 py-2 text-xs text-[#202636]">
+                <span key={item} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-[#e2e6ec] bg-white px-3 py-2 text-xs text-[#202636] md:justify-start">
                   {item === "JSON" ? <FileJson className="h-3.5 w-3.5" /> : <FileText className="h-3.5 w-3.5" />}
                   {item}
                 </span>
@@ -1167,7 +1167,7 @@ function DocNexaDemo() {
             </div>
           </div>
           <div className="rounded-lg border border-[#e2e6ec] bg-[#fafafa] p-4">
-            <button onClick={() => setSearched(true)} className="flex w-full items-center gap-2 rounded-lg bg-[#1f2f55] px-3 py-2 text-left text-sm text-white">
+            <button onClick={() => setSearched(true)} className="flex min-h-11 w-full items-center gap-2 rounded-lg bg-[#1f2f55] px-3 py-2 text-left text-sm text-white">
               <Search className="h-4 w-4 text-[#3f9eb0]" />
               What was the total revenue?
             </button>

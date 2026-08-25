@@ -60,6 +60,12 @@ const productDetails: Record<
   },
 }
 
+const productImageAspectRatios: Record<string, string> = {
+  progga: "768 / 711",
+  zentix: "768 / 914",
+  docnexa: "768 / 967",
+}
+
 function ProductVisual({ product }: { product: Product }) {
   if (product.id === "progga") {
     return (
@@ -131,33 +137,45 @@ function ProductPanel({ product, index }: { product: Product; index: number }) {
         : "border-[#e2e6ec] bg-[#fafafa] text-[#1f2f55]"
 
   return (
-    <Reveal as="article" delay={index * 110} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm shadow-slate-950/5">
-      <div className="grid gap-0 lg:grid-cols-[0.95fr_1.25fr]">
-        <div className="relative min-h-64 overflow-hidden bg-slate-100">
-          <Image
-            src={product.image}
-            alt={`${product.name} interface preview`}
-            fill
-            sizes="(max-width: 1024px) 100vw, 40vw"
-            className="object-cover"
-          />
+    <Reveal
+      as="article"
+      delay={index * 110}
+      className="scroll-mt-28 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm shadow-slate-950/5"
+    >
+      <div className="grid gap-0 lg:grid-cols-[0.44fr_0.56fr]">
+        <div className="flex items-center justify-center border-b border-slate-200 bg-slate-100 p-4 sm:p-5 lg:border-b-0 lg:border-r">
+          <div
+            className="relative w-full max-w-[360px] overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-slate-200 sm:max-w-[420px] lg:max-h-[520px] lg:max-w-[390px] xl:max-w-[430px]"
+            style={{ aspectRatio: productImageAspectRatios[product.id] ?? "1 / 1" }}
+          >
+            <Image
+              src={product.image}
+              alt={`${product.name} interface preview`}
+              fill
+              sizes="(max-width: 1023px) 88vw, 34vw"
+              className="object-contain"
+              priority={index === 0}
+            />
+          </div>
         </div>
-        <div className="p-6 sm:p-8">
+        <div className="min-h-0 p-5 sm:p-6 xl:p-7">
           <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${theme}`}>
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             {product.category}
           </div>
-          <h2 className="mt-5 text-3xl font-semibold tracking-tight text-slate-950">{product.name}</h2>
-          <p className="mt-3 text-base font-semibold leading-7 text-slate-800">{product.tagline}</p>
-          <p className="mt-4 text-sm leading-7 text-slate-600">{details.focus}</p>
-          <p className="mt-3 text-sm leading-7 text-slate-600">{details.idealFor}</p>
+          <h2 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">{product.name}</h2>
+          <p className="mt-2 text-sm font-semibold leading-6 text-slate-800 sm:text-base sm:leading-7">{product.tagline}</p>
+          <p className="mt-3 text-sm leading-6 text-slate-600">{details.focus}</p>
+          <p className="mt-2 text-sm leading-6 text-slate-600">{details.idealFor}</p>
 
-          <ProductVisual product={product} />
+          <div className="mt-4">
+            <ProductVisual product={product} />
+          </div>
 
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
               <h3 className="text-sm font-semibold text-slate-950">Key capabilities</h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+              <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
                 {details.outcomes.map((item) => (
                   <li key={item} className="flex gap-2">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
@@ -168,7 +186,7 @@ function ProductPanel({ product, index }: { product: Product; index: number }) {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-slate-950">Useful for</h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+              <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
                 {details.useCases.map((item) => (
                   <li key={item} className="flex gap-2">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
@@ -183,7 +201,7 @@ function ProductPanel({ product, index }: { product: Product; index: number }) {
             href={product.externalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"
+            className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 sm:w-auto"
           >
             Explore {product.name}
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -198,14 +216,14 @@ export default function ProductsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="bg-white pt-28">
-        <section className="border-b border-border/70 bg-slate-950 py-20 text-white sm:py-24">
+      <main className="bg-white pt-24 sm:pt-28">
+        <section className="border-b border-border/70 bg-slate-950 py-16 text-white sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="max-w-3xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">
                 Product ecosystem
               </p>
-              <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 text-balance text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
                 AI products built around real work.
               </h1>
               <p className="mt-6 text-pretty text-base leading-8 text-slate-300 sm:text-lg">
@@ -215,7 +233,7 @@ export default function ProductsPage() {
           </div>
         </section>
 
-        <section className="border-b border-border/70 bg-slate-50 py-16 sm:py-20">
+        <section className="scroll-mt-28 border-b border-border/70 bg-slate-50 py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="max-w-3xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
@@ -231,15 +249,15 @@ export default function ProductsPage() {
           </div>
         </section>
 
-        <section className="py-16 sm:py-20">
-          <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:px-8">
+        <section className="scroll-mt-28 py-12 sm:py-16">
+          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:gap-8 lg:px-8">
             {products.map((product, index) => (
               <ProductPanel key={product.id} product={product} index={index} />
             ))}
           </div>
         </section>
 
-        <section className="border-t border-border/70 bg-slate-50 py-16 sm:py-20">
+        <section className="scroll-mt-28 border-t border-border/70 bg-slate-50 py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_0.8fr] lg:px-8">
             <Reveal>
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
