@@ -20,7 +20,7 @@ export function HeroShowcase() {
   }, [])
 
   return (
-    <div className="relative mx-auto flex h-[420px] w-full max-w-md items-center justify-center sm:h-[460px]">
+    <div className="relative mx-auto flex h-[300px] w-full max-w-xl items-center justify-center sm:h-[340px] lg:h-[360px]">
       {/* soft glow behind the stack */}
       <div
         aria-hidden="true"
@@ -39,7 +39,7 @@ export function HeroShowcase() {
         return (
           <div
             key={p.src}
-            className={`absolute w-[88%] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-primary/10 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${styles}`}
+            className={`absolute w-[92%] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-primary/10 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${styles}`}
           >
             {/* faux browser chrome */}
             <div className="flex items-center gap-1.5 border-b border-border bg-secondary/60 px-4 py-2.5">
@@ -50,14 +50,14 @@ export function HeroShowcase() {
                 {p.name} — {p.label}
               </span>
             </div>
-            <div className="relative aspect-[16/11]">
+            <div className="relative aspect-[2.12/1] bg-white">
               <Image
                 src={p.src || "/placeholder.svg"}
                 alt={`${p.name} product preview`}
                 fill
                 sizes="(max-width: 768px) 90vw, 420px"
                 priority={i === 0}
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           </div>
