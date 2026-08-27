@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import {
   ArrowUpRight,
-  BarChart3,
   Bell,
   Bot,
   Check,
@@ -203,15 +202,15 @@ export function ProductDemoModal({ product, onClose }: ProductDemoModalProps) {
   if (!product) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-0 backdrop-blur-md sm:p-3 lg:p-4" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 p-3 backdrop-blur-md sm:items-center lg:p-4" onClick={onClose}>
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="product-demo-title"
         tabIndex={-1}
-        onMouseDown={(event) => event.stopPropagation()}
-        className={`flex h-dvh w-full flex-col overflow-hidden shadow-2xl outline-none sm:h-[94dvh] sm:w-[calc(100vw-1.5rem)] sm:max-w-7xl sm:rounded-lg sm:border lg:h-[92vh] lg:w-[calc(100vw-2rem)] ${
+        onClick={(event) => event.stopPropagation()}
+        className={`flex max-h-[calc(100dvh-1.5rem)] w-full flex-col overflow-hidden rounded-2xl border shadow-2xl outline-none sm:h-[94dvh] sm:w-[calc(100vw-1.5rem)] sm:max-w-7xl sm:rounded-xl lg:h-[92vh] lg:w-[calc(100vw-2rem)] ${
           isProgga
             ? "border-emerald-100 bg-slate-50 text-slate-950"
             : isZentix
@@ -222,7 +221,7 @@ export function ProductDemoModal({ product, onClose }: ProductDemoModalProps) {
         }`}
       >
         <header
-          className={`flex shrink-0 items-center justify-between gap-4 border-b px-4 py-3 sm:px-5 ${
+          className={`sticky top-0 z-10 flex shrink-0 items-center justify-between gap-3 border-b px-4 py-3 shadow-sm sm:gap-4 sm:px-5 ${
             isProgga ? "border-emerald-100 bg-white" : isZentix ? "border-[#e63946]/15 bg-white" : isDocNexa ? "border-[#e2e6ec] bg-white" : "border-white/10"
           }`}
         >
@@ -243,15 +242,16 @@ export function ProductDemoModal({ product, onClose }: ProductDemoModalProps) {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <button
+              type="button"
               onClick={onClose}
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+              className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 ${
                 isProgga
-                  ? "text-slate-500 hover:bg-emerald-50 hover:text-slate-950 focus-visible:ring-emerald-500"
+                  ? "border-emerald-100 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 focus-visible:ring-emerald-500"
                   : isZentix
-                    ? "text-slate-500 hover:bg-[#fef2f3] hover:text-slate-950 focus-visible:ring-[#e63946]"
+                    ? "border-[#e63946]/20 bg-[#fef2f3] text-[#e63946] hover:bg-[#f9dfe2] focus-visible:ring-[#e63946]"
                     : isDocNexa
-                      ? "text-slate-500 hover:bg-[#f1f3f6] hover:text-[#202636] focus-visible:ring-[#3f9eb0]"
-                      : "text-slate-300 hover:bg-white/10 hover:text-white focus-visible:ring-white/50"
+                      ? "border-[#e2e6ec] bg-[#f1f3f6] text-[#1f2f55] hover:bg-[#e2e6ec] focus-visible:ring-[#3f9eb0]"
+                      : "border-white/10 bg-white/10 text-white hover:bg-white/15 focus-visible:ring-white/50"
               }`}
               aria-label="Close demo"
             >
@@ -266,7 +266,7 @@ export function ProductDemoModal({ product, onClose }: ProductDemoModalProps) {
           {product.id === "docnexa" ? <DocNexaDemo /> : null}
         </main>
 
-        <footer className={`border-t p-4 sm:hidden ${isDocNexa ? "border-[#e2e6ec]" : "border-white/10"}`}>
+        <footer className={`sticky bottom-0 border-t bg-inherit p-3 sm:hidden ${isDocNexa ? "border-[#e2e6ec]" : "border-white/10"}`}>
           <a
             href={product.externalUrl}
             target="_blank"
@@ -339,6 +339,7 @@ function ProggaDemo() {
               const active = activeService.id === service.id
               return (
                 <button
+                  type="button"
                   key={service.id}
                   onClick={() => selectService(service)}
                   aria-pressed={active}
@@ -362,6 +363,7 @@ function ProggaDemo() {
             const active = activeService.id === service.id
             return (
               <button
+                type="button"
                 key={service.id}
                 onClick={() => selectService(service)}
                 aria-pressed={active}
@@ -484,11 +486,11 @@ function ProggaDocumentResult({ hasResult }: { hasResult: boolean }) {
             </div>
           </div>
           <div className="mt-5 grid grid-cols-2 gap-2">
-            <button className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+            <button type="button" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
               <Eye className="h-4 w-4" aria-hidden="true" />
               Preview
             </button>
-            <button className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-3 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+            <button type="button" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-3 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
               <Download className="h-4 w-4" aria-hidden="true" />
               Download
             </button>
@@ -615,11 +617,11 @@ function ProggaPresentationResult({
           <h5 className="mt-1 text-lg font-semibold text-slate-950">AI_Adoption_Businesses.pptx</h5>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:flex">
-          <button className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <button type="button" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
             <Eye className="h-4 w-4" aria-hidden="true" />
             Preview
           </button>
-          <button className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-3 text-sm font-semibold text-white hover:bg-emerald-800">
+          <button type="button" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-3 text-sm font-semibold text-white hover:bg-emerald-800">
             <Download className="h-4 w-4" aria-hidden="true" />
             Download PPTX
           </button>
@@ -630,6 +632,7 @@ function ProggaPresentationResult({
         <div className="flex gap-3 overflow-x-auto pb-1 xl:grid xl:content-start xl:overflow-visible xl:pb-0">
           {proggaSlides.map((slide, index) => (
             <button
+              type="button"
               key={slide.title}
               onClick={() => setActiveSlide(index)}
               className={`shrink-0 rounded-lg border p-1 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
@@ -674,7 +677,7 @@ function ProggaImageResult({ hasResult, prompt }: { hasResult: boolean; prompt: 
         <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Prompt</p>
         <p className="mt-3 text-sm leading-7 text-slate-700">{prompt}</p>
         <div className="mt-5 rounded-lg bg-emerald-50 p-3 text-sm font-semibold text-emerald-700">Generated</div>
-        <button className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 sm:w-auto">
+        <button type="button" className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 sm:w-auto">
           <Download className="h-4 w-4" aria-hidden="true" />
           Download image
         </button>
@@ -813,6 +816,7 @@ function ZentixDemo() {
               const active = workflow.id === item.id
               return (
                 <button
+                  type="button"
                   key={item.id}
                   onClick={() => selectWorkflow(item)}
                   aria-pressed={active}
@@ -1142,6 +1146,7 @@ function DocNexaDemo() {
             <div className="flex gap-2 overflow-x-auto pb-1">
               {(["text", "markdown", "json"] as const).map((item) => (
                 <button
+                  type="button"
                   key={item}
                   onClick={() => setFormat(item)}
                   className={`min-h-9 shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold uppercase ${format === item ? "bg-[#3f9eb0] text-white" : "bg-white/10 text-[#fafafa]"}`}
@@ -1167,7 +1172,7 @@ function DocNexaDemo() {
             </div>
           </div>
           <div className="rounded-lg border border-[#e2e6ec] bg-[#fafafa] p-4">
-            <button onClick={() => setSearched(true)} className="flex min-h-11 w-full items-center gap-2 rounded-lg bg-[#1f2f55] px-3 py-2 text-left text-sm text-white">
+            <button type="button" onClick={() => setSearched(true)} className="flex min-h-11 w-full items-center gap-2 rounded-lg bg-[#1f2f55] px-3 py-2 text-left text-sm text-white">
               <Search className="h-4 w-4 text-[#3f9eb0]" />
               What was the total revenue?
             </button>

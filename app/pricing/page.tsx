@@ -39,7 +39,7 @@ export default function PricingPage() {
   return (
     <>
       <SiteHeader />
-      <main className="container mx-auto px-6 py-16">
+      <main className="container mx-auto px-4 py-12 sm:px-6 sm:py-14 lg:py-16">
         <Reveal className="max-w-3xl text-center mx-auto">
           <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Flexible Pricing for Every Team</h1>
           <p className="mt-4 text-lg text-muted-foreground">
@@ -47,7 +47,7 @@ export default function PricingPage() {
           </p>
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
           {pricingTiers.map((tier, i) => (
             <Reveal key={tier.name} delay={i * 100}>
               <div className={`flex h-full flex-col rounded-2xl border p-8 ${tier.isFeatured ? 'border-primary shadow-2xl shadow-primary/10' : 'border-border'}`}>

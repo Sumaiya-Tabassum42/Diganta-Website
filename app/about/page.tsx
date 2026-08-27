@@ -44,8 +44,8 @@ export default function AboutPage() {
   return (
     <>
       <SiteHeader />
-      <main className="bg-white pt-28">
-        <section className="border-b border-border/70 bg-slate-950 py-20 text-white sm:py-24">
+      <main className="bg-white pt-6 sm:pt-8 lg:pt-10">
+        <section className="border-b border-border/70 bg-slate-950 py-12 text-white sm:py-14 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="max-w-3xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">
@@ -61,7 +61,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="border-b border-border/70 bg-white py-16 sm:py-20">
+        <section className="border-b border-border/70 bg-white py-12 sm:py-14 lg:py-16">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
             <Reveal className="rounded-xl border border-slate-200 bg-slate-50 p-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
@@ -99,7 +99,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="border-b border-border/70 bg-slate-50 py-16 sm:py-20">
+        <section className="border-b border-border/70 bg-slate-50 py-12 sm:py-14 lg:py-16">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
             <Reveal>
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
@@ -129,7 +129,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="py-16 sm:py-20">
+        <section className="py-12 sm:py-14 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="max-w-3xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
@@ -148,13 +148,15 @@ export default function AboutPage() {
                     as="article"
                     key={item.title}
                     delay={index * 90}
-                    className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-950/5"
+                    className="flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/5 sm:p-6"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-950 text-white">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-white">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-950">{item.title}</h3>
-                    <p className="mt-3 text-sm leading-7 text-slate-600">{item.text}</p>
+                    <div className="min-w-0">
+                      <h3 className="text-xl font-semibold tracking-tight text-slate-950">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-7 text-slate-600">{item.text}</p>
+                    </div>
                   </Reveal>
                 )
               })}

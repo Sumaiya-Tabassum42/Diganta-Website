@@ -1,4 +1,4 @@
-import { Hero } from "@/components/hero"
+import { Hero } from "@/components/hero";
 import {
   EcosystemPositioningSection,
   EnterpriseValueSection,
@@ -6,10 +6,10 @@ import {
   ProductAttractionSection,
   SolutionsSection,
   WhyDigantaLandingSection,
-} from "@/components/landing-sections"
-import { ProductsSection } from "@/components/products-section"
-import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
+} from "@/components/landing-sections";
+import { ProductsSection } from "@/components/products-section";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -25,13 +25,15 @@ const organizationSchema = {
     areaServed: "BD",
     availableLanguage: ["en", "bn"],
   },
-  sameAs: ["https://mysoftheaven.com/artificial-intelligence-development-company"],
+  sameAs: [
+    "https://mysoftheaven.com/artificial-intelligence-development-company",
+  ],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Dhaka",
     addressCountry: "BD",
   },
-}
+};
 
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -42,13 +44,19 @@ const websiteSchema = {
     "@type": "Organization",
     name: "Mysoft Heaven (BD) Ltd.",
   },
-}
+};
 
 export default function Page() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
       <SiteHeader />
       <main className="min-h-dvh bg-background">
         <Hero />
@@ -62,5 +70,5 @@ export default function Page() {
       </main>
       <SiteFooter />
     </>
-  )
+  );
 }

@@ -5,15 +5,15 @@ export default function TermsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="min-h-dvh bg-gray-50 pt-32 pb-24">
-        <div className="mx-auto max-w-4xl px-6">
+      <main className="min-h-dvh bg-gray-50 px-4 py-12 sm:py-14 lg:py-16">
+        <div className="mx-auto max-w-4xl">
           <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
             Terms & Conditions
           </h1>
           <p className="mt-4 text-lg text-gray-600">
             Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
-          <div className="prose prose-lg mt-12 max-w-none text-gray-700">
+          <div className="prose prose-lg mt-8 max-w-none text-gray-700 sm:mt-10">
             <p>
               Welcome to Diganta AI. These terms and conditions outline the rules and regulations for the use of our website and services. By accessing this website, we assume you accept these terms and conditions. Do not continue to use Diganta AI if you do not agree to all of the terms and conditions stated on this page.
             </p>

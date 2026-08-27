@@ -34,8 +34,8 @@ export default function ContactPage() {
   return (
     <>
       <SiteHeader />
-      <main className="bg-white pt-28">
-        <section className="border-b border-border/70 bg-slate-950 py-20 text-white sm:py-24">
+      <main className="bg-white pt-6 sm:pt-8 lg:pt-10">
+        <section className="border-b border-border/70 bg-slate-950 py-12 text-white sm:py-14 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="max-w-3xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">
@@ -51,7 +51,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section className="py-16 sm:py-20">
+        <section className="py-12 sm:py-14 lg:py-16">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
             <Reveal className="space-y-6">
               <div>
@@ -124,7 +124,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section className="border-t border-border/70 bg-slate-50 py-12">
+        <section className="border-t border-border/70 bg-slate-50 py-10 sm:py-12">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">

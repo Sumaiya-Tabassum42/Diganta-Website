@@ -96,7 +96,7 @@ const socialLinks = [
 export function SiteFooter() {
   return (
     <footer className="border-t border-[#22375f] bg-[#07111f] text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.65fr_0.9fr_1.15fr]">
           <div>
             <Link

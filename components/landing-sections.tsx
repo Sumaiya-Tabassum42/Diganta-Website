@@ -8,11 +8,11 @@ import {
   Layers3,
   LockKeyhole,
   MessageSquareText,
+  Workflow,
 } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { company, products } from "@/lib/products";
 import { services } from "@/lib/services";
-import { ArrowUpRight, Bot, FileText, Workflow } from "lucide-react";
 
 import { Reveal } from "@/components/reveal";
 
@@ -81,7 +81,7 @@ export function EcosystemPositioningSection() {
   return (
     <section
       id="about"
-      className="border-b border-border/70 bg-slate-950 py-20 text-white sm:py-24 lg:py-28"
+      className="border-b border-border/70 bg-slate-950 py-14 text-white sm:py-16 lg:py-20"
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
         <Reveal>
@@ -123,7 +123,7 @@ export function SolutionsSection() {
   return (
     <section
       id="solutions"
-      className="border-b border-border/70 bg-slate-50 py-20 sm:py-24 lg:py-28"
+      className="border-b border-border/70 bg-slate-50 py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-3xl">
@@ -149,20 +149,22 @@ export function SolutionsSection() {
                 as="article"
                 key={service.id}
                 delay={index * 90}
-                className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm shadow-slate-950/5"
+                className="flex items-start gap-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm shadow-slate-950/5 sm:p-6"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-950 text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-white">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-5 text-xl font-semibold tracking-tight text-slate-950">
-                  {service.name}
-                </h3>
-                <p className="mt-3 text-sm font-medium text-slate-700">
-                  {service.tagline}
-                </p>
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  {service.description}
-                </p>
+                <div className="min-w-0">
+                  <h3 className="text-xl font-semibold tracking-tight text-slate-950">
+                    {service.name}
+                  </h3>
+                  <p className="mt-2 text-sm font-medium text-slate-700">
+                    {service.tagline}
+                  </p>
+                  <p className="mt-2 text-sm leading-7 text-slate-600">
+                    {service.description}
+                  </p>
+                </div>
               </Reveal>
             );
           })}
@@ -174,7 +176,7 @@ export function SolutionsSection() {
 
 export function EnterpriseValueSection() {
   return (
-    <section className="border-b border-border/70 bg-white py-20 sm:py-24 lg:py-28">
+    <section className="border-b border-border/70 bg-white py-14 sm:py-16 lg:py-20">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:px-8">
         <Reveal>
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
@@ -245,7 +247,7 @@ export function EnterpriseValueSection() {
 
 export function ProductAttractionSection() {
   return (
-    <section className="border-b border-border/70 bg-slate-950 py-20 text-white sm:py-24 lg:py-28">
+    <section className="border-b border-border/70 bg-slate-950 py-14 text-white sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">
@@ -443,7 +445,7 @@ export function ProductAttractionSection() {
 
 export function WhyDigantaLandingSection() {
   return (
-    <section className="border-b border-border/70 bg-slate-950 py-20 text-white sm:py-24 lg:py-28">
+    <section className="border-b border-border/70 bg-slate-950 py-14 text-white sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-3xl">
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">
@@ -485,7 +487,7 @@ export function LandingContactSection() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 bg-white py-20 sm:py-24 lg:py-28"
+      className="scroll-mt-24 bg-white py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
         <Reveal>

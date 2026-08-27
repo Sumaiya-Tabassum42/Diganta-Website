@@ -188,6 +188,7 @@ function ProductStory({
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <button
+              type="button"
               onClick={() => onViewDemo(product)}
               className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${showcase.accent.softButton}`}
             >
@@ -238,7 +239,7 @@ export function ProductsSection() {
   const [activeDemo, setActiveDemo] = useState<Product | null>(null)
 
   return (
-    <section id="products" className="relative scroll-mt-24 overflow-hidden border-b border-border/70 bg-white py-20 sm:py-24 lg:py-28">
+    <section id="products" className="relative scroll-mt-24 overflow-hidden border-b border-border/70 bg-white py-14 sm:py-16 lg:py-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.14]"
@@ -261,7 +262,7 @@ export function ProductsSection() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-7 sm:mt-16 lg:gap-10">
+        <div className="mt-10 grid gap-6 sm:mt-12 lg:gap-8">
           {products.map((product, index) => (
             <ProductStory key={product.id} product={product} index={index} onViewDemo={setActiveDemo} />
           ))}

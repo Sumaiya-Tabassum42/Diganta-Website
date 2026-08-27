@@ -216,8 +216,8 @@ export default function ProductsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="bg-white pt-24 sm:pt-28">
-        <section className="border-b border-border/70 bg-slate-950 py-16 text-white sm:py-24">
+      <main className="bg-white pt-6 sm:pt-8 lg:pt-10">
+        <section className="border-b border-border/70 bg-slate-950 py-12 text-white sm:py-14 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="max-w-3xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">
@@ -233,7 +233,7 @@ export default function ProductsPage() {
           </div>
         </section>
 
-        <section className="scroll-mt-28 border-b border-border/70 bg-slate-50 py-14 sm:py-20">
+        <section className="scroll-mt-28 border-b border-border/70 bg-slate-50 py-12 sm:py-14 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="max-w-3xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
@@ -249,7 +249,7 @@ export default function ProductsPage() {
           </div>
         </section>
 
-        <section className="scroll-mt-28 py-12 sm:py-16">
+        <section className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
           <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:gap-8 lg:px-8">
             {products.map((product, index) => (
               <ProductPanel key={product.id} product={product} index={index} />
@@ -257,7 +257,7 @@ export default function ProductsPage() {
           </div>
         </section>
 
-        <section className="scroll-mt-28 border-t border-border/70 bg-slate-50 py-14 sm:py-20">
+        <section className="scroll-mt-28 border-t border-border/70 bg-slate-50 py-12 sm:py-14 lg:py-16">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_0.8fr] lg:px-8">
             <Reveal>
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">

@@ -5,15 +5,15 @@ export default function RefundPolicyPage() {
   return (
     <>
       <SiteHeader />
-      <main className="min-h-dvh bg-gray-50 pt-32 pb-24">
-        <div className="mx-auto max-w-4xl px-6">
+      <main className="min-h-dvh bg-gray-50 px-4 py-12 sm:py-14 lg:py-16">
+        <div className="mx-auto max-w-4xl">
           <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
             Refund Policy
           </h1>
           <p className="mt-4 text-lg text-gray-600">
             Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
-          <div className="prose prose-lg mt-12 max-w-none text-gray-700">
+          <div className="prose prose-lg mt-8 max-w-none text-gray-700 sm:mt-10">
             <p>
               Thank you for shopping at Diganta AI. We appreciate the fact that you like to buy the stuff we build. We also want to make sure you have a rewarding experience while you’re exploring, evaluating, and purchasing our products.
             </p>

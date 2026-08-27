@@ -14,11 +14,13 @@ export function Reveal({
   className?: string
 }) {
   const ref = useRef<HTMLElement | null>(null)
+  const [isObserved, setIsObserved] = useState(false)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    setIsObserved(true)
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -37,7 +39,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
-      className={`animate-reveal ${visible ? "is-visible" : ""} ${className}`}
+      className={`${isObserved ? `animate-reveal ${visible ? "is-visible" : ""}` : ""} ${className}`}
       style={{ animationDelay: `${delay}ms` }}
     >
       {children}

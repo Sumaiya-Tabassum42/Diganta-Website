@@ -1,26 +1,38 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import { useEffect, useState } from "react"
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const previews = [
-  { src: "/hero/preview-progga.png", name: "Progga AI", label: "Enterprise AI Platform" },
-  { src: "/hero/preview-zentix.png", name: "Zentix", label: "Content Intelligence" },
-  { src: "/hero/preview-docnexus.png", name: "DocNexa", label: "Document Intelligence" },
-]
+  {
+    src: "/hero/preview-progga.png",
+    name: "Progga AI",
+    label: "Enterprise AI Platform",
+  },
+  {
+    src: "/hero/preview-zentix.png",
+    name: "Zentix",
+    label: "Content Intelligence",
+  },
+  {
+    src: "/hero/preview-docnexus.png",
+    name: "DocNexa",
+    label: "Document Intelligence",
+  },
+];
 
 export function HeroShowcase() {
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
     const id = setInterval(() => {
-      setActive((prev) => (prev + 1) % previews.length)
-    }, 3200)
-    return () => clearInterval(id)
-  }, [])
+      setActive((prev) => (prev + 1) % previews.length);
+    }, 3200);
+    return () => clearInterval(id);
+  }, []);
 
   return (
-    <div className="relative mx-auto flex h-[300px] w-full max-w-xl items-center justify-center sm:h-[340px] lg:h-[360px]">
+    <div className="relative mx-auto flex h-75 w-full max-w-xl items-center justify-center sm:h-[340px] lg:h-[360px]">
       {/* soft glow behind the stack */}
       <div
         aria-hidden="true"
@@ -28,13 +40,13 @@ export function HeroShowcase() {
       />
 
       {previews.map((p, i) => {
-        const offset = (i - active + previews.length) % previews.length
+        const offset = (i - active + previews.length) % previews.length;
         // offset 0 = front, 1 = middle, 2 = back
         const styles = [
           "z-30 translate-x-0 translate-y-0 scale-100 opacity-100",
           "z-20 translate-x-8 translate-y-6 scale-[0.92] opacity-70",
           "z-10 -translate-x-8 translate-y-12 scale-[0.84] opacity-40",
-        ][offset]
+        ][offset];
 
         return (
           <div
@@ -61,7 +73,7 @@ export function HeroShowcase() {
               />
             </div>
           </div>
-        )
+        );
       })}
 
       {/* dot indicators */}
@@ -73,11 +85,13 @@ export function HeroShowcase() {
             aria-label={`Show ${p.name} preview`}
             onClick={() => setActive(i)}
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              i === active ? "w-6 bg-primary" : "w-1.5 bg-border hover:bg-primary/50"
+              i === active
+                ? "w-6 bg-primary"
+                : "w-1.5 bg-border hover:bg-primary/50"
             }`}
           />
         ))}
       </div>
     </div>
-  )
+  );
 }
