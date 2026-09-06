@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, MessageSquareText, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { company } from "@/lib/products";
 
 const navItems = [
@@ -17,16 +18,16 @@ const navItems = [
 
 function Logo() {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex min-w-0 items-center gap-2.5">
       <Image
-        src="https://res.cloudinary.com/dtppvn1sq/image/upload/v1786593118/Diganta_Logo_Favicon_wc2qjf.png"
+        src="/logos/Icon.png"
         alt={company.name}
-        width={40}
-        height={40}
+        width={36}
+        height={36}
         priority
-        className="h-10 w-10"
+        className="h-8 w-8 shrink-0 object-contain"
       />
-      <span className="text-xl font-semibold text-header-fg">Diganta AI</span>
+      <span className="truncate text-base font-semibold text-header-fg sm:text-lg">Diganta AI</span>
     </div>
   );
 }
@@ -44,36 +45,9 @@ function NavLink({
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 ${
+      className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 ${
         active
           ? "bg-slate-950 text-white"
-          : "text-slate-800 hover:bg-slate-100 hover:text-slate-950"
-      }`}
-    >
-      {children}
-    </Link>
-  );
-}
-
-function MobileNavLink({
-  href,
-  children,
-  onClick,
-  active = false,
-}: {
-  href: string;
-  children: React.ReactNode;
-  onClick?: () => void;
-  active?: boolean;
-}) {
-  return (
-    <Link
-      href={href}
-      onClick={onClick}
-      aria-current={active ? "page" : undefined}
-      className={`inline-flex min-h-10 w-fit items-center rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 ${
-        active
-          ? "bg-slate-950 text-white shadow-sm shadow-slate-950/15"
           : "text-slate-700 hover:bg-slate-100 hover:text-slate-950"
       }`}
     >
@@ -84,37 +58,11 @@ function MobileNavLink({
 
 function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
-  const menuId = useId();
-  const checkboxRef = useRef<HTMLInputElement | null>(null);
   const pathname = usePathname();
-
-  const syncOpenState = () => {
-    setIsOpen(Boolean(checkboxRef.current?.checked));
-  };
-
-  const closeMenu = () => {
-    if (checkboxRef.current) {
-      checkboxRef.current.checked = false;
-    }
-    setIsOpen(false);
-  };
-
-  const toggleMenuFromKeyboard = (event: React.KeyboardEvent<HTMLLabelElement>) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    if (!checkboxRef.current) return;
-    checkboxRef.current.checked = !checkboxRef.current.checked;
-    syncOpenState();
-  };
-
-  const closeMenuFromKeyboard = (event: React.KeyboardEvent<HTMLLabelElement>) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    closeMenu();
-  };
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    closeMenu();
+    setIsOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -127,88 +75,86 @@ function MobileNav() {
 
   return (
     <div className="lg:hidden">
-      <input
-        ref={checkboxRef}
-        id={menuId}
-        type="checkbox"
-        className="peer sr-only"
-        onChange={syncOpenState}
-      />
-
-      <label
-        htmlFor={menuId}
-        role="button"
-        tabIndex={0}
-        onKeyDown={toggleMenuFromKeyboard}
+      <button
+        type="button"
+        onClick={() => setIsOpen(true)}
         aria-label="Open menu"
         aria-expanded={isOpen}
-        aria-controls="mobile-navigation-panel"
         className="inline-flex h-10 w-10 items-center justify-center rounded-full text-header-fg transition-colors hover:bg-slate-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
       >
-        <Menu className="pointer-events-none h-5 w-5" />
-      </label>
+        <Menu className="h-5 w-5" aria-hidden="true" />
+      </button>
 
-      <label
-        htmlFor={menuId}
-        aria-label="Close menu overlay"
-        className="fixed inset-0 z-40 hidden bg-slate-950/35 peer-checked:block"
-      />
-
-      <div
-        id="mobile-navigation-panel"
-        role="dialog"
-        aria-modal="true"
-        className="fixed inset-x-3 top-20 z-50 pointer-events-none -translate-y-2 rounded-2xl border border-slate-200 bg-white p-4 opacity-0 shadow-2xl shadow-slate-950/15 transition-all duration-200 ease-out peer-checked:pointer-events-auto peer-checked:translate-y-0 peer-checked:opacity-100 sm:inset-x-4 sm:top-24 sm:p-5"
-        onClick={(event) => {
-          event.stopPropagation();
-        }}
-      >
-        <div className="flex items-center justify-between gap-4">
-          <Link
-            href="/"
-            onClick={closeMenu}
-            className="min-w-0 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
-          >
-            <Logo />
-          </Link>
-
-          <label
-            htmlFor={menuId}
-            role="button"
-            tabIndex={0}
-            onKeyDown={closeMenuFromKeyboard}
-            aria-label="Close menu"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 shadow-sm transition hover:bg-slate-100 active:scale-95 active:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
-          >
-            <X className="pointer-events-none h-5 w-5" />
-          </label>
-        </div>
-
-        <nav className="mt-5 flex flex-col items-start gap-1.5 text-base font-medium">
-          {navItems.map((item) => (
-            <MobileNavLink
-              key={item.href}
-              href={item.href}
-              active={pathname === item.href}
-              onClick={closeMenu}
+      <AnimatePresence>
+        {isOpen ? (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close menu overlay"
+              className="fixed inset-0 z-40 bg-slate-950/35"
+              onClick={() => setIsOpen(false)}
+              initial={shouldReduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.18 }}
+            />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              className="fixed inset-x-3 top-20 z-50 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-950/15 sm:inset-x-4 sm:top-24 sm:p-5"
+              initial={
+                shouldReduceMotion ? false : { opacity: 0, y: -10, scale: 0.98 }
+              }
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={
+                shouldReduceMotion
+                  ? undefined
+                  : { opacity: 0, y: -8, scale: 0.98 }
+              }
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
-              {item.label}
-            </MobileNavLink>
-          ))}
-        </nav>
+              <div className="flex items-center justify-between gap-4">
+                <Link
+                  href="/"
+                  onClick={() => setIsOpen(false)}
+                  className="min-w-0 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+                >
+                  <Logo />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close menu"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
 
-        <Link
-          href="/products"
-          onClick={closeMenu}
-          className="mt-5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white shadow-sm shadow-slate-950/15 transition-colors hover:bg-slate-800 active:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"
-        >
-          <MessageSquareText
-            className="pointer-events-none h-4 w-4"
-            aria-hidden="true"
-          />
-          Explore Products
-        </Link>
-      </div>
+              <nav className="mt-5 flex flex-col items-start gap-1.5">
+                {navItems.map((item) => (
+                  <NavLink
+                    key={item.href}
+                    href={item.href}
+                    active={pathname === item.href}
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </nav>
+
+              <Link
+                href="/products"
+                onClick={() => setIsOpen(false)}
+                className="mt-5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"
+              >
+                <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+                Explore Products
+              </Link>
+            </motion.div>
+          </>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }
@@ -217,11 +163,11 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="relative z-30 w-full px-4 pt-4">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 shadow-lg shadow-slate-950/10 sm:px-6 lg:rounded-full lg:bg-white/90 lg:shadow-slate-950/5 lg:backdrop-blur-md">
+    <header className="relative z-30 w-full px-3 pt-3 sm:px-4">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between rounded-full border border-slate-200 bg-white/92 px-4 shadow-sm shadow-slate-950/5 backdrop-blur-md sm:h-15 sm:px-5">
         <Link
           href="/"
-          className="transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+          className="min-w-0 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
         >
           <Logo />
         </Link>
@@ -240,16 +186,12 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/products"
-            className="hidden min-h-10 items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 lg:inline-flex"
+            href="/contact"
+            className="hidden min-h-9 items-center justify-center gap-2 rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 lg:inline-flex"
           >
-            <MessageSquareText
-              className="pointer-events-none h-4 w-4"
-              aria-hidden="true"
-            />
-            Explore Products
+            <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+            Let&apos;s talk
           </Link>
-
           <MobileNav />
         </div>
       </div>

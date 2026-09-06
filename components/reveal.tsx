@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useRef, useState, type ReactNode, type ElementType } from "react"
+import { type ElementType, type ReactNode } from "react"
+import { motion, useReducedMotion } from "motion/react"
 
 export function Reveal({
   children,
@@ -13,36 +14,18 @@ export function Reveal({
   delay?: number
   className?: string
 }) {
-  const ref = useRef<HTMLElement | null>(null)
-  const [isObserved, setIsObserved] = useState(false)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    setIsObserved(true)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true)
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" },
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+  const shouldReduceMotion = useReducedMotion()
+  const MotionTag = motion.create(Tag)
 
   return (
-    <Tag
-      ref={ref}
-      className={`${isObserved ? `animate-reveal ${visible ? "is-visible" : ""}` : ""} ${className}`}
-      style={{ animationDelay: `${delay}ms` }}
+    <MotionTag
+      className={className}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18, margin: "0px 0px -64px 0px" }}
+      transition={{ duration: 0.58, delay: delay / 1000, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </Tag>
+    </MotionTag>
   )
 }

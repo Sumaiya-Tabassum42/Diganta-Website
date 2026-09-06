@@ -61,9 +61,9 @@ const productDetails: Record<
 }
 
 const productImageAspectRatios: Record<string, string> = {
-  progga: "768 / 711",
-  zentix: "768 / 914",
-  docnexa: "768 / 967",
+  progga: "16 / 10",
+  zentix: "16 / 10",
+  docnexa: "16 / 10",
 }
 
 function ProductVisual({ product }: { product: Product }) {

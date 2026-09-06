@@ -25,6 +25,8 @@ export interface Product {
   category: string;
   /** Banner image shown at the top of product cards/pages. */
   image: string;
+  /** Product logo used in ecosystem and showcase surfaces. */
+  logo: string;
   /** External URL of the live product website/app. */
   externalUrl: string;
   /** Highlight capabilities shown as chips. */
@@ -51,7 +53,8 @@ export const products: Product[] = [
     description:
       "A centrally governed AI portal that unifies text, document (.docx), presentation (.pptx), image, UI/design, and data-analysis services behind a single secure login, with granular admin controls and usage transparency.",
     category: "Enterprise AI Platform",
-    image: "/products/progga.png",
+    image: "/dashboards/progga-dashboard.jpeg",
+    logo: "/logos/Progga-ailogo.png",
     externalUrl: "https://progga.digantaai.com/",
     features: [
       "Multi-Service AI Suite",
@@ -93,7 +96,8 @@ export const products: Product[] = [
     description:
       "An end-to-end platform for creating, verifying, and publishing digital content - pairing full pipeline automation with human editorial control across a News Automation Platform and a News Editor Studio.",
     category: "Content Intelligence",
-    image: "/products/zentix.png",
+    image: "/dashboards/zentix-dasboard.jpeg",
+    logo: "/logos/Zentix_logo.png",
     externalUrl: "https://zentix.digantaai.com/",
     features: [
       "Automated News Pipeline",
@@ -136,7 +140,8 @@ export const products: Product[] = [
     description:
       "An enterprise-grade platform that digitizes and truly understands complex, bilingual Bengali and English documents - with all processing, inference, and storage kept entirely within the organization's own infrastructure.",
     category: "Document Intelligence",
-    image: "/products/docnexa.png",
+    image: "/dashboards/docnexa-dashboard.png",
+    logo: "/logos/DocNexa_logo.png",
     externalUrl: "https://doc-nexa.digantaai.com/",
     features: [
       "Bilingual OCR",

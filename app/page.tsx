@@ -17,7 +17,7 @@ const organizationSchema = {
   name: "Diganta AI",
   alternateName: "Mysoft Heaven (BD) Ltd.",
   url: "https://diganta.mysoftheaven.com/",
-  logo: "https://res.cloudinary.com/dtppvn1sq/image/upload/v1786593118/Diganta_Logo_Favicon_wc2qjf.png",
+  logo: "https://diganta.mysoftheaven.com/logos/Diganta_logo.png",
   contactPoint: {
     "@type": "ContactPoint",
     email: "support@digantaai.com",

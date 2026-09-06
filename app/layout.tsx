@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -36,9 +37,8 @@ export const metadata: Metadata = {
     images: ["/og-image.png"], // Make sure to add an og-image.png to your /public folder
   },
   icons: {
-    icon: "https://res.cloudinary.com/dtppvn1sq/image/upload/v1786593118/Diganta_Logo_Favicon_wc2qjf.png",
-    apple:
-      "https://res.cloudinary.com/dtppvn1sq/image/upload/v1786593118/Diganta_Logo_Favicon_wc2qjf.png",
+    icon: "/logos/Diganta_logo.png",
+    apple: "/logos/Diganta_logo.png",
   },
 };
 
@@ -58,7 +58,7 @@ export default function RootLayout({
       className={`light ${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="bg-background font-sans antialiased">
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
